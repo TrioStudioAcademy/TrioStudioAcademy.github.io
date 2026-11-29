@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#081f14">
+  <title>پنل مدیریت | Trio Studio</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/assets/app-config.js" defer></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>TRIO <b>STUDIO</b><small>PRIVATE ADMIN</small></span></a>
+    <div class="top-actions"><span id="identity" class="identity"></span><button id="logoutBtn" class="btn ghost" hidden>خروج امن</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="authPanel" class="auth-layout">
+      <div class="auth-intro">
+        <p class="eyebrow">TRIO STUDIO / PRIVATE WORKSPACE</p>
+        <h1>مدیریت نمونه‌کارها</h1>
+        <p>ورود اختصاصی اعضای تأییدشده تیم با نام کاربری و کد یک‌بارمصرف شش‌رقمی.</p>
+        <div class="security-note">این پنل ثبت‌نام عمومی ندارد. حساب‌ها فقط از طریق مالک اصلی و فرایند دعوت امن فعال می‌شوند.</div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab active" data-auth-tab="login">ورود</button>
+          <button class="tab" data-auth-tab="recover">بازیابی</button>
+          <button class="tab" data-auth-tab="enroll">فعال‌سازی دعوت</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <h2>ورود به حساب</h2>
+          <label>نام کاربری<input name="username" autocomplete="username" required minlength="3" maxlength="32"></label>
+          <label>کد Google Authenticator<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+          <button class="btn primary" type="submit">ورود امن</button>
+        </form>
+        <form id="recoverForm" class="auth-form" hidden>
+          <h2>بازیابی با کد یک‌بارمصرف</h2>
+          <p class="muted">از یکی از کدهای بازیابی که هنگام فعال‌سازی دریافت کرده‌اید استفاده کنید. هر کد فقط یک بار معتبر است.</p>
+          <label>نام کاربری<input name="username" autocomplete="username" required></label>
+          <label>کد بازیابی<input name="recoveryCode" autocomplete="off" required></label>
+          <button class="btn primary" type="submit">شروع بازیابی</button>
+        </form>
+        <form id="enrollForm" class="auth-form" hidden>
+          <h2>فعال‌سازی حساب دعوت‌شده</h2>
+          <p class="muted">ابتدا QR یا کلید راه‌اندازی اختصاصی را در برنامه Authenticator خود اضافه کنید، سپس کد شش‌رقمی را وارد کنید.</p>
+          <label>نام کاربری<input name="username" required></label>
+          <label>توکن دعوت خصوصی<input name="enrollmentToken" autocomplete="off" required></label>
+          <label>کد برنامه Authenticator<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+          <button class="btn primary" type="submit">تأیید و فعال‌سازی</button>
+        </form>
+        <div id="bootstrapBox" class="bootstrap-box" hidden>
+          <details>
+            <summary>راه‌اندازی اولیه مالک</summary>
+            <p class="muted">فقط در اولین راه‌اندازی و با BOOTSTRAP_TOKEN موقت Cloudflare قابل استفاده است. پس از فعال‌شدن مالک، Secret را حذف کنید.</p>
+            <form id="bootstrapForm" class="auth-form">
+              <label>نام کاربری انتخابی مالک<input name="username" required minlength="3" maxlength="32"></label>
+              <label>توکن راه‌اندازی یک‌بارمصرف<input name="bootstrapToken" type="password" autocomplete="off" required></label>
+              <button class="btn secondary" type="submit">ایجاد فرایند ثبت Authenticator</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome-row"><div><p class="eyebrow">PRIVATE TEAM CONSOLE</p><h1>داشبورد مدیریت</h1><p id="welcomeText" class="muted"></p></div><span id="roleBadge" class="role-badge"></span></div>
+      <nav class="section-nav" aria-label="بخش‌های پنل">
+        <button class="nav-btn active" data-section="overview">نمای کلی</button>
+        <button class="nav-btn" data-section="projects">پروژه‌ها</button>
+        <button class="nav-btn" data-section="assets">فایل‌ها</button>
+        <button class="nav-btn owner-only" data-section="team">اعضای تیم</button>
+        <button class="nav-btn owner-only" data-section="events">رویدادهای امنیتی</button>
+        <button class="nav-btn owner-only" data-section="settings">تنظیمات</button>
+      </nav>
+
+      <section class="dashboard-section" data-panel="overview">
+        <div class="stats-grid">
+          <article class="stat-card"><span>پروژه‌های قابل مشاهده</span><strong id="statProjects">—</strong></article>
+          <article class="stat-card"><span>فایل‌های در انتظار بررسی</span><strong id="statPending">—</strong></article>
+          <article class="stat-card"><span>نقش حساب</span><strong id="statRole">—</strong></article>
+        </div>
+        <div class="notice"><b>یادآوری امنیتی</b><p>فایل‌های جدید تا بررسی و تأیید مالک خصوصی می‌مانند. در این نسخه سرویس اسکن بدافزار متصل نشده است؛ تأیید دستی به معنی اسکن‌شدن یا تضمین بی‌خطر بودن فایل نیست.</p></div>
+      </section>
+
+      <section class="dashboard-section" data-panel="projects" hidden>
+        <div class="section-title"><div><h2>پروژه‌ها</h2><p class="muted">اعضای مشارکت‌کننده فقط پروژه‌های خود را می‌بینند و می‌توانند برای بررسی ارسال کنند.</p></div><button id="newProjectBtn" class="btn primary">پروژه جدید</button></div>
+        <div id="projectList" class="item-list"></div>
+        <form id="projectForm" class="form-card" hidden>
+          <div class="section-title"><h3 id="projectFormTitle">ثبت پروژه جدید</h3><button id="cancelProjectBtn" class="btn ghost" type="button">بستن</button></div>
+          <input type="hidden" name="projectId">
+          <input type="hidden" name="existingCoverAssetId">
+          <input type="hidden" name="existingGalleryJson" value="[]">
+          <div class="form-grid">
+            <label>عنوان فارسی<input name="titleFa" required maxlength="160"></label>
+            <label>عنوان انگلیسی<input name="titleEn" required maxlength="160" dir="ltr"></label>
+            <label>دسته‌بندی فارسی<input name="categoryFa" required maxlength="80"></label>
+            <label>دسته‌بندی انگلیسی<input name="categoryEn" required maxlength="80" dir="ltr"></label>
+            <label class="full">توضیحات فارسی<textarea name="descriptionFa" required maxlength="6000" rows="4"></textarea></label>
+            <label class="full">توضیحات انگلیسی<textarea name="descriptionEn" required maxlength="6000" rows="4" dir="ltr"></textarea></label>
+            <label class="full">برچسب‌ها (با ویرگول جدا کنید)<input name="tags" placeholder="HTML, Branding, UI/UX"></label>
+            <label>تصویر کاور پروژه<input name="coverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.gif"></label>
+            <label class="owner-only">ترتیب نمایش (عدد کمتر = نمایش زودتر)<input name="sortOrder" type="number" min="-1000000" max="1000000" step="1" value="1000"></label>
+            <div class="full gallery-upload-area"><div class="section-title"><div><h4>پیش‌نمایش و فایل‌های وابسته</h4><p class="muted">برای هر ردیف مشخص کنید فایل دانلودی به کدام پیش‌نمایش وصل شود.</p></div><button class="btn ghost" type="button" id="addGalleryRowBtn">افزودن ردیف گالری</button></div><div id="galleryUploadRows"></div></div>
+          </div>
+          <p class="field-help">حداکثر حجم هر فایل کمتر از ۲۵٬۰۰۰٬۰۰۰ بایت است. فایل‌ها به‌صورت جداگانه بررسی می‌شوند. فایل‌های HTML، JavaScript، APK و آرشیوها فقط به‌صورت دانلودی ارائه خواهند شد و اجرا نمی‌شوند.</p>
+          <div class="form-actions"><button class="btn primary" type="submit">ذخیره پیش‌نویس</button><button class="btn ghost" id="submitProjectBtn" type="button">ذخیره و ارسال برای بررسی</button></div>
+        </form>
+      </section>
+
+      <section class="dashboard-section" data-panel="assets" hidden>
+        <div class="section-title"><div><h2>فایل‌ها</h2><p class="muted">فایل‌های بارگذاری‌شده و وضعیت اعتبارسنجی و انتشار.</p></div><button id="refreshAssetsBtn" class="btn ghost">بروزرسانی</button></div>
+        <div id="assetList" class="item-list"></div>
+      </section>
+
+      <section class="dashboard-section" data-panel="team" hidden>
+        <div class="section-title"><div><h2>اعضای تیم</h2><p class="muted">فقط پنج حساب از پیش تعریف‌شده وجود دارد. ساخت حساب ششم و ثبت‌نام عمومی مسدود است.</p></div><button id="refreshUsersBtn" class="btn ghost">بروزرسانی</button></div>
+        <div id="teamList" class="item-list"></div>
+      </section>
+
+      <section class="dashboard-section" data-panel="events" hidden>
+        <div class="section-title"><div><h2>رویدادهای امنیتی</h2><button id="refreshEventsBtn" class="btn ghost">بروزرسانی</button></div></div>
+        <div id="eventList" class="item-list"></div>
+      </section>
+
+      <section class="dashboard-section" data-panel="settings" hidden>
+        <div class="section-title"><h2>تنظیمات امنیتی و فایل</h2></div>
+        <div class="notice"><b>محدودیت ثابت</b><p>هیچ فایلی با اندازه ۲۵٬۰۰۰٬۰۰۰ بایت یا بیشتر پذیرفته نمی‌شود. محدودیت تنظیم‌شده نمی‌تواند از این سقف عبور کند.</p></div>
+        <form id="settingsForm" class="form-card">
+          <label>حداکثر حجم هر فایل (بایت)<input name="maxUploadBytes" type="number" min="1" max="24999999" required></label>
+          <label class="checkbox-line"><input name="allowContributorReordering" type="checkbox"> اجازه جابه‌جایی ترتیب پیش‌نویس‌های خود توسط مشارکت‌کنندگان</label>
+          <button class="btn primary" type="submit">ذخیره تنظیمات</button>
+        </form>
+        <div id="filePolicyList" class="item-list"></div>
+      </section>
+    </section>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-card"><button id="modalClose" class="modal-close" aria-label="بستن">×</button><div id="modalContent"></div></div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <div id="turnstile-container" aria-hidden="true"></div>
+  <footer>Trio Studio Academy · Private Administration · HTTPS only</footer>
+</body>
+</html>
