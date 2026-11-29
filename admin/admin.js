@@ -2602,6 +2602,7 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
     form.elements.namedItem("existingCoverAssetId").value = project.coverAssetId;
     form.elements.namedItem("existingGalleryJson").value = JSON.stringify(project.gallery || []);
     form.elements.namedItem("sortOrder").value = String(project.sort_order);
+    form.elements.namedItem("actionMode").value = project.action_mode === "gallery" ? "gallery" : "contact";
     form.elements.namedItem("titleFa").value = project.title_fa;
     form.elements.namedItem("titleEn").value = project.title_en;
     form.elements.namedItem("categoryFa").value = project.category_fa;
@@ -2666,7 +2667,7 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
     const sortOrderField = form.elements.namedItem("sortOrder");
     const parsedOrder = Number(sortOrderField?.value || 1e3);
     if (!Number.isSafeInteger(parsedOrder) || Math.abs(parsedOrder) > 1e6) throw new Error("\u062A\u0631\u062A\u06CC\u0628 \u0646\u0645\u0627\u06CC\u0634 \u0628\u0627\u06CC\u062F \u0639\u062F\u062F \u0635\u062D\u06CC\u062D \u0628\u06CC\u0646 \u0645\u0646\u0641\u06CC \u06CC\u06A9 \u0645\u06CC\u0644\u06CC\u0648\u0646 \u062A\u0627 \u0645\u062B\u0628\u062A \u06CC\u06A9 \u0645\u06CC\u0644\u06CC\u0648\u0646 \u0628\u0627\u0634\u062F.");
-    const payload = { titleFa: val("titleFa"), titleEn: val("titleEn"), descriptionFa: val("descriptionFa"), descriptionEn: val("descriptionEn"), categoryFa: val("categoryFa"), categoryEn: val("categoryEn"), tags: val("tags").split(",").map((x) => x.trim()).filter(Boolean), coverAssetId, gallery, sortOrder: parsedOrder };
+    const payload = { titleFa: val("titleFa"), titleEn: val("titleEn"), descriptionFa: val("descriptionFa"), descriptionEn: val("descriptionEn"), categoryFa: val("categoryFa"), categoryEn: val("categoryEn"), tags: val("tags").split(",").map((x) => x.trim()).filter(Boolean), coverAssetId, gallery, sortOrder: parsedOrder, actionMode: val("actionMode") };
     let id = projectId;
     if (projectId) await api(`/api/admin/projects/${encodeURIComponent(projectId)}`, { method: "PATCH", body: JSON.stringify(payload) });
     else {
@@ -3065,4 +3066,67 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
   });
   if (apiBase && !apiBase.includes("REPLACE-WITH-WORKER")) initializeSession();
   else showAuth();
+})();
+
+/* ---------- soft glowing cursor trail (desktop pointers only) ---------- */
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+  if(window.matchMedia('(hover:none), (pointer:coarse)').matches) return; /* touch: no cursor trail */
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'cursor-trail';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+
+  /* two-tone trail: the fresh end (near the cursor) and the fading tail
+     are two different brand colors — emerald and gold — and which end
+     carries which color slowly swaps back and forth every 2s, so you
+     get "green head / gold tail" one moment and the reverse the next */
+  const EMERALD = {r:52,g:211,b:153};   /* #34d399 */
+  const GOLD    = {r:212,g:175,b:55};   /* #d4af37 */
+  function lerpRGB(c1,c2,t){
+    return { r:c1.r+(c2.r-c1.r)*t, g:c1.g+(c2.g-c1.g)*t, b:c1.b+(c2.b-c1.b)*t };
+  }
+  function rgbStr(c){ return `${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)}`; }
+
+  let w,h, points = [];
+  function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize, {passive:true});
+
+  let lastX = null, lastY = null;
+  window.addEventListener('pointermove', (e)=>{
+    if(lastX !== null && Math.hypot(e.clientX-lastX, e.clientY-lastY) < 5) return;
+    lastX = e.clientX; lastY = e.clientY;
+    points.push({ x:e.clientX, y:e.clientY, born:performance.now() });
+    if(points.length > 46) points.shift();
+  }, {passive:true});
+
+  const maxLife = 850;     /* ms a single trail point stays visible */
+  const swapPeriod = 4000; /* ms for a full back-and-forth — each direction takes 2s */
+  function draw(now){
+    ctx.clearRect(0,0,w,h);
+    /* 0..1, smoothly oscillating — which color sits at the head right now */
+    const swap = (Math.sin((now/swapPeriod)*Math.PI*2 - Math.PI/2) + 1) / 2;
+    const headC = lerpRGB(EMERALD, GOLD, swap);
+    const tailC = lerpRGB(GOLD, EMERALD, swap);
+    points = points.filter(p => now - p.born < maxLife);
+    for(const p of points){
+      const age = (now - p.born) / maxLife; /* 0 = head/fresh, 1 = tail/about to fade */
+      const color = rgbStr(lerpRGB(headC, tailC, age));
+      const alpha = (1 - age) * 0.4;
+      const radius = 34 + age * 30;
+      const grad = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+      grad.addColorStop(0, `rgba(${color},${alpha})`);
+      grad.addColorStop(1, `rgba(${color},0)`);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();

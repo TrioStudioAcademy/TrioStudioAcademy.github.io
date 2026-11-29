@@ -7,12 +7,13 @@
   <meta name="theme-color" content="#081f14">
   <title>پنل مدیریت | Trio Studio</title>
   <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
   <script src="/assets/app-config.js" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">T</span><span>TRIO <b>STUDIO</b><small>PRIVATE ADMIN</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark"><img src="/apple-touch-icon.png" alt="Trio Studio" width="180" height="180"></span><span>TRIO <b>STUDIO</b><small>PRIVATE ADMIN</small></span></a>
     <div class="top-actions"><span id="identity" class="identity"></span><button id="logoutBtn" class="btn ghost" hidden>خروج امن</button></div>
   </header>
 
@@ -103,6 +104,7 @@
             <label class="full">برچسب‌ها (با ویرگول جدا کنید)<input name="tags" placeholder="HTML, Branding, UI/UX"></label>
             <label>تصویر کاور پروژه<input name="coverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.gif"></label>
             <label class="owner-only">ترتیب نمایش (عدد کمتر = نمایش زودتر)<input name="sortOrder" type="number" min="-1000000" max="1000000" step="1" value="1000"></label>
+            <label class="owner-only">حالت دکمه «مشاهده» در سایت<select name="actionMode"><option value="gallery">نمایش گالری پروژه</option><option value="contact">ارجاع به فرم تماس</option></select></label>
             <div class="full gallery-upload-area"><div class="section-title"><div><h4>پیش‌نمایش و فایل‌های وابسته</h4><p class="muted">برای هر ردیف مشخص کنید فایل دانلودی به کدام پیش‌نمایش وصل شود.</p></div><button class="btn ghost" type="button" id="addGalleryRowBtn">افزودن ردیف گالری</button></div><div id="galleryUploadRows"></div></div>
           </div>
           <p class="field-help">حداکثر حجم هر فایل کمتر از ۲۵٬۰۰۰٬۰۰۰ بایت است. فایل‌ها به‌صورت جداگانه بررسی می‌شوند. فایل‌های HTML، JavaScript، APK و آرشیوها فقط به‌صورت دانلودی ارائه خواهند شد و اجرا نمی‌شوند.</p>
