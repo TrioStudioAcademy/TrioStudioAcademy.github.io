@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trioworks.ir/sitemap.xml
+Disallow: /admin/

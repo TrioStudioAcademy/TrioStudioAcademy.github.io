@@ -1,0 +1,425 @@
+{
+  "freeze_date": "2026-11-28T19:37:05.235Z",
+  "source_folder": "C:\\Users\\HP\\OneDrive\\Desktop\\tcpfp\\tsp\\site",
+  "snapshot_folder": "C:\\Users\\HP\\OneDrive\\Desktop\\tcpfp\\tsp\\release-freeze-20261128",
+  "total_files": 83,
+  "total_folders": 12,
+  "total_bytes": 81664164,
+  "files": [
+    {
+      "path": "_headers",
+      "size": 1713,
+      "sha256": "9f65e07645e70dd7a93981cca2a9409c842b218d57706fff5792b1fc3cba1cec"
+    },
+    {
+      "path": "admin/admin.css",
+      "size": 9010,
+      "sha256": "56a8eecc07a1b403f318287dd7ba0ae21a1067d069d86e6c4797d0436c682767"
+    },
+    {
+      "path": "admin/admin.js",
+      "size": 130450,
+      "sha256": "09e78a2f66f94051a02303f14d909eca3b4a4f151f754b6142767adcee5e5978"
+    },
+    {
+      "path": "admin/index.html",
+      "size": 12446,
+      "sha256": "089b5a2675f5b002de8b95b71ee655e14f5b71adf4fb3b8dbe9e683158f02122"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "size": 42179,
+      "sha256": "c20ccf6bf9d17533d111411fe34e40f99d934c5f68ab5c5a068b54ead8e3ca86"
+    },
+    {
+      "path": "assets/app-config.js",
+      "size": 277,
+      "sha256": "06cfc1a9960bda598b1731c0e3df30eb240fc1b6f1ac10f5b0a5cdade367c1c0"
+    },
+    {
+      "path": "assets/hero/hero-1-vs-code.png",
+      "size": 79010,
+      "sha256": "6bfaa8f7323204532c12e9003cbca79e9852c10da16f65460cca3b5551cf0a9e"
+    },
+    {
+      "path": "assets/hero/hero-2-after-effects.png",
+      "size": 72404,
+      "sha256": "cd4a9f5e15e18d30ff294baa37e41405c395fd1e418ad529329b5db104526582"
+    },
+    {
+      "path": "assets/hero/hero-3-veo-3.png",
+      "size": 98080,
+      "sha256": "5609fcd571def63a58abf7e9590f9b62f1ada2ae3c53c7ea215e8d3424e2f524"
+    },
+    {
+      "path": "assets/hero/hero-4-photoshop.png",
+      "size": 85789,
+      "sha256": "acd91a9ac9acf0d0b6848118939a59491a260038a60a045482213c69af55710c"
+    },
+    {
+      "path": "assets/hero/hero-5-premiere-pro.png",
+      "size": 79290,
+      "sha256": "78e6279c1c10c823a88078ae0f811df601042d1a82a8e21fb8172ad84d607e1e"
+    },
+    {
+      "path": "assets/hero/hero-6-ai-generation.png",
+      "size": 121152,
+      "sha256": "9e05ce2a6c6a3bec7a5f0a7bb98fed23248e4bb07cacdf286f5bc94a5e31708f"
+    },
+    {
+      "path": "assets/hero/hero-7-premium-sparkle.png",
+      "size": 72559,
+      "sha256": "545efaa24b011c6af4651038793a9f3cc45df87f00a793c26df1f5a98d113389"
+    },
+    {
+      "path": "assets/portfolio-api.js",
+      "size": 4228,
+      "sha256": "83bbcc8545adf51f70236484bf1cce998204c0bce1ba8799cbe17c7116a91586"
+    },
+    {
+      "path": "assets/site.css",
+      "size": 33002,
+      "sha256": "76f6a630216754b68994fded716b823922f0a862c11ec8ebb980a22d23c0427a"
+    },
+    {
+      "path": "assets/site.js",
+      "size": 30052,
+      "sha256": "ea47183cf28dc03435b64840f197ba94fd6593ce1c93002053bd3c854a03c73e"
+    },
+    {
+      "path": "Cards/VC.jpg",
+      "size": 73636,
+      "sha256": "29a81f111aeb9904b5a4c96e6f9ceb34a2484f376b04407e8858723e2caf35d6"
+    },
+    {
+      "path": "Cards/VC1.jpg",
+      "size": 50947,
+      "sha256": "471cc2256f35fd4216e88b02177a1b13e60849ff83117fb5edff29aeca80d409"
+    },
+    {
+      "path": "Cards/VCS.png",
+      "size": 35208,
+      "sha256": "cef4c098734d25af9b0033c06333271eefcfe474b543ff8eedbf891f1dc97099"
+    },
+    {
+      "path": "Cards/VCS1.png",
+      "size": 40260,
+      "sha256": "f74a8f75b20530dd4eb02e736ba56d3435ed378e9ba5fcb2611b5fa762c29197"
+    },
+    {
+      "path": "Certificate/CS1.pdf",
+      "size": 85467,
+      "sha256": "d629a829e7cfcb599b5eacaa7135011f7ed2680f9c76ced4858c3df47246ca25"
+    },
+    {
+      "path": "Certificate/CS1.png",
+      "size": 99361,
+      "sha256": "dd9f3d76f7b5e074bf70e13d6fc4478029a4e249390ae230af2a63580c434833"
+    },
+    {
+      "path": "Certificate/CS2.pdf",
+      "size": 4003,
+      "sha256": "b37a1aba9a06252d9a9d07e63dcdd2db3b4ba01840d850da71e6bea218f6145e"
+    },
+    {
+      "path": "Certificate/CS2.png",
+      "size": 45935,
+      "sha256": "dd192e3f68fb111452a773d0b182a47e5b7da2d64ca1507d7259e43de6bf904d"
+    },
+    {
+      "path": "Certificate/CS3.pdf",
+      "size": 109361,
+      "sha256": "02f07fbf3a74434b5e1e9734b5fc590f6cde51e2bca54cb648508028dd5c4e41"
+    },
+    {
+      "path": "Certificate/CS3.png",
+      "size": 62866,
+      "sha256": "0376372bfaa726f33cbd7cb1ce96e34d5838ef09ea9d30e603d6c3aca1656e73"
+    },
+    {
+      "path": "Certificate/CS4.png",
+      "size": 120455,
+      "sha256": "0952e48f54d4255c51d3dee12ffe114b39bac1fb82bc6d29ba585b94a70cbbd4"
+    },
+    {
+      "path": "Certificate/CS5.png",
+      "size": 88992,
+      "sha256": "5574b1cf867b938d306f1c4a71f1a4640c75d8d8ac309b74cd75e3c3cdd4ce9f"
+    },
+    {
+      "path": "Covers/LC.png",
+      "size": 133310,
+      "sha256": "5de6e6e5666f74f359cd4d727230e09e36e32167a6ac6eaa5781a4afcd43c2eb"
+    },
+    {
+      "path": "Covers/LC1.png",
+      "size": 192871,
+      "sha256": "4a981eaff97134a97310c0c12e1bd366923040ea6bd01492fd0b4e1e4170489b"
+    },
+    {
+      "path": "Covers/LC2.png",
+      "size": 187725,
+      "sha256": "0ec0a66dbc625a8e3c8e599d1a61327826ac9afccaaf8af563c3bd4980f7a4a7"
+    },
+    {
+      "path": "Covers/LC3.png",
+      "size": 2269258,
+      "sha256": "221ac22bc333855618c000c3366833a4cdfd1640444dddb915abff30ca6d1731"
+    },
+    {
+      "path": "Covers/LC4.png",
+      "size": 2337548,
+      "sha256": "ba6004e410b400ffcffb654368a6fe3fb7b28364273d1205d26c1f1ad58bcdbc"
+    },
+    {
+      "path": "Covers/LC5.png",
+      "size": 2245301,
+      "sha256": "abd141aae7e7992a2eb2003c115f149bd9a4376ddb7292c32c0df42bed5c6943"
+    },
+    {
+      "path": "Covers/LC6.jpg",
+      "size": 438046,
+      "sha256": "d9fff8b06639561853cb8fca7a70187db48fcff3c1fbf422363539a184c7f6a6"
+    },
+    {
+      "path": "Covers/LC7.jpg",
+      "size": 443977,
+      "sha256": "5d904038922fb9653cf8edf996f925edec1c4c32d1f692831232f45d6a17d1d3"
+    },
+    {
+      "path": "Covers/LC8.jpg",
+      "size": 421058,
+      "sha256": "3f8ba0c37856fa6b760f8fea55101e5a5a8e9434276494afd3138469b8c7a1bd"
+    },
+    {
+      "path": "Covers/LC9.jpg",
+      "size": 410392,
+      "sha256": "3d10ccf666604d23c04bf502ace5749440a39daf8e6bb01c09e5af178cd9146f"
+    },
+    {
+      "path": "favicon-16x16.png",
+      "size": 1051,
+      "sha256": "af113c63f74e35724cd710734152460885d245727f15dc266b01e309331f9bd4"
+    },
+    {
+      "path": "favicon-32x32.png",
+      "size": 2970,
+      "sha256": "d39739487051898a44c19b8176e315f906eac83cd75d0a462fe75b16d3d521f7"
+    },
+    {
+      "path": "Graphic images/S0.jpg",
+      "size": 151792,
+      "sha256": "9e3694a5c91b3b39b864b83ce0c1dc3bd3df9b118d9e299af5411e5853a2a1fc"
+    },
+    {
+      "path": "Graphic images/S1.jpeg",
+      "size": 78357,
+      "sha256": "e79cdb8a13b52637c189df25622cce450d2d771d4de313e060b4ac3b8f75b427"
+    },
+    {
+      "path": "Graphic images/S10.jpg",
+      "size": 196626,
+      "sha256": "4f394d35c36b5c9013666b9c09253ee03b4b456ca2a3d157be3b1c137a98df3a"
+    },
+    {
+      "path": "Graphic images/S11.jpeg",
+      "size": 96565,
+      "sha256": "1d336c64484511db7eaf20afa47d67d2467c5f251943010af3003a28b71864f0"
+    },
+    {
+      "path": "Graphic images/S12.jpeg",
+      "size": 43814,
+      "sha256": "4ab9ba0b3f65394e73fa42c7040426731abef86238e12b8ecb3354b5f3c6d3b5"
+    },
+    {
+      "path": "Graphic images/S13.jpg",
+      "size": 183554,
+      "sha256": "378a65b56b8a0d7872f81e5fb14a1234eddbe7fa71d69df4e774cc705e8cc36a"
+    },
+    {
+      "path": "Graphic images/S14.jpeg",
+      "size": 91962,
+      "sha256": "f2840ce6568e786415a33999e1ab7e72803ff345a416edb36e9e16c9152d85c1"
+    },
+    {
+      "path": "Graphic images/S15.jpeg",
+      "size": 98811,
+      "sha256": "614b466d9b2e667884cc7e0cf617aff308954955edbb1942065fbae613ac2151"
+    },
+    {
+      "path": "Graphic images/S16.jpeg",
+      "size": 69748,
+      "sha256": "4d48d82f25a036557235fd4f9552b938f2ff90201051852f725b76efb4070334"
+    },
+    {
+      "path": "Graphic images/S2.jpeg",
+      "size": 67877,
+      "sha256": "886dc2b38bb8300773036e624c45b8f9a10cf157e3ec4380385adc1c000b867c"
+    },
+    {
+      "path": "Graphic images/S3.jpeg",
+      "size": 93553,
+      "sha256": "6ff1c6ba674d3b14e7bb74c1f6e1ebdbc777adb25334472a5fc8fa6370c7cf5c"
+    },
+    {
+      "path": "Graphic images/S4.jpg",
+      "size": 208875,
+      "sha256": "a7c3b2a92261184e33bb91fdc59c09da1719e21e54b3e76a61e990d46a5ee846"
+    },
+    {
+      "path": "Graphic images/S5.jpeg",
+      "size": 79394,
+      "sha256": "541d55c453a49e024638b7695438caed3e048542ff4fa4f5c13e2e003fa4a466"
+    },
+    {
+      "path": "Graphic images/S6.jpeg",
+      "size": 105543,
+      "sha256": "940d6a17827c8f462bcfbda2af84e13473ae858458931dacaa5f77ecd3214570"
+    },
+    {
+      "path": "Graphic images/S7.jpg",
+      "size": 210296,
+      "sha256": "c0cbba7c385110b876860470e4407ee7500853d01bc3f6c41e05b3f72643b853"
+    },
+    {
+      "path": "Graphic images/S8.jpeg",
+      "size": 51748,
+      "sha256": "1ba3a87abaa582411008753a32d9d96fa5d25e1d2ea7ccfea5c69d9f7ae6a669"
+    },
+    {
+      "path": "Graphic images/S9.jpg",
+      "size": 134102,
+      "sha256": "05e42162b1dade20f46a3b4dc9e1b704b3ceb7a6e9665eab0ed2abedac621e0a"
+    },
+    {
+      "path": "index.html",
+      "size": 243234,
+      "sha256": "d5da65a161f10ace02933e42b327e82e9aea67bc0b73c53570c6ad76f66ee8a6"
+    },
+    {
+      "path": "Logos/L1.jpg",
+      "size": 111630,
+      "sha256": "e02dd0c3794c8c39e3dda6566a47e4f702b74cb3e9aed2d016b041f70d91d16c"
+    },
+    {
+      "path": "og-image.jpg",
+      "size": 10578,
+      "sha256": "8f0bcbe1346c16f2e496e3c233143be48a60287a87a919bea518a42ddbda8f68"
+    },
+    {
+      "path": "PowerPoint/ideas-scamper-bmc.pdf",
+      "size": 164938,
+      "sha256": "754c5036ccfee531f2d7687b08dd2579a6871806305db1f67c4e15843174f796"
+    },
+    {
+      "path": "PowerPoint/ideas-scamper-bmc.pptx",
+      "size": 71431,
+      "sha256": "9341a756474fdd2e5755ba900b66d23e01ad943b9efb6e18be686ae884979404"
+    },
+    {
+      "path": "PowerPoint/isb.png",
+      "size": 126840,
+      "sha256": "7b2dd7dc55a8e919e41c7d5363c392df1b49ad90bc7ae84644db54d9b7fb682b"
+    },
+    {
+      "path": "PowerPoint/PP.pdf",
+      "size": 5745228,
+      "sha256": "63454e7cae1ee622c9a09e6cd49821c5c603bd0dfcf88bd824803c42cb46795f"
+    },
+    {
+      "path": "PowerPoint/PP.png",
+      "size": 932675,
+      "sha256": "d7d5ee25f1104a440cc3144fd914535dd155f0f059de91b0d20fa6e52ee84fdf"
+    },
+    {
+      "path": "Profs/Abol.jpg",
+      "size": 107713,
+      "sha256": "3385538331e093d6e50c6bad1014a0a7555fa9d867d3df119a6071ce961511c8"
+    },
+    {
+      "path": "Profs/Amir.jpeg",
+      "size": 122765,
+      "sha256": "649accc73daf0e220d4d9fda20fffd012e850e8605af572900e177cf6a632847"
+    },
+    {
+      "path": "Profs/Ehsan.jpeg",
+      "size": 111354,
+      "sha256": "88e98229131d85c688779d8f8ff26ce2a21f78260805915f8be47abcf3122f72"
+    },
+    {
+      "path": "Profs/H1.png",
+      "size": 771379,
+      "sha256": "91d5c139565b3d57b97cb34c87f45891755bcfb37ff553448c7f59ce4c8621a4"
+    },
+    {
+      "path": "Profs/Iliya.jpg",
+      "size": 103117,
+      "sha256": "dce691c84ae70b84c538559b80cc6862fb6ce968996a1d7d51f0c6c8d7beaf92"
+    },
+    {
+      "path": "Profs/LM-alpha.webm",
+      "size": 949383,
+      "sha256": "419048d669aaab9a375e17e92ed83b4592903f283eed889abb05f162639038cb"
+    },
+    {
+      "path": "Profs/LM.mp4",
+      "size": 232287,
+      "sha256": "0e503296c59a758f719c5451db18811d1b93a828d95243bfa6d468b2262511ad"
+    },
+    {
+      "path": "Profs/P1.png",
+      "size": 567729,
+      "sha256": "6557ce8fca49bc81f4e7c398ff289808fb7813ae4d79e2c0e7e7de76ee15b7ce"
+    },
+    {
+      "path": "Profs/PJ1.png",
+      "size": 34331,
+      "sha256": "e0f27550cec8670a63b8eb6be16c10cebbcea73f869b7a735047e629645c3ac4"
+    },
+    {
+      "path": "Profs/Soheil.jpg",
+      "size": 112308,
+      "sha256": "1ad78bf6db14794d1166eef13b555be09a0b1cf3d2eade4de3d608331b41d4a1"
+    },
+    {
+      "path": "Profs/T1.png",
+      "size": 380207,
+      "sha256": "54c60f27e75927a2a2f9778b9edbfdde604787681e32e9c9090f7e82231bab39"
+    },
+    {
+      "path": "robots.txt",
+      "size": 84,
+      "sha256": "4dfeaaafbb892069199ec40f32a7ee050788a4b8ee742e2b769c193fc37d4109"
+    },
+    {
+      "path": "site.webmanifest",
+      "size": 402,
+      "sha256": "190f52e0e9547a3acedae3ceaae5624bc84d4d3f5b92009e06faa3389b85669f"
+    },
+    {
+      "path": "sitemap.xml",
+      "size": 230,
+      "sha256": "3c863d0b8321bfc38734e06f8222b52de68f1cc2db2616dbeb6ca0974f838cc7"
+    },
+    {
+      "path": "Videos/AH0.mp4",
+      "size": 13099302,
+      "sha256": "080d3eb082bb20cc35cfe502086397d58307a323b20053bc95297564917416e6"
+    },
+    {
+      "path": "Videos/AH1.mp4",
+      "size": 11823567,
+      "sha256": "c4bf244cc3a2661f6fbb73371a14325ad315ffed04f936301ac6795952faf8f1"
+    },
+    {
+      "path": "Videos/AH2.mp4",
+      "size": 18176854,
+      "sha256": "e5ab92a115963a9f56c79f4e5152b58eaf30c12521d416fa10e96da074661b15"
+    },
+    {
+      "path": "Videos/AH3.mp4",
+      "size": 14930342,
+      "sha256": "26c3f9e1c892a4c472673b9514660ed5a6853bbcc9d108c00a540942ebd86ffd"
+    }
+  ]
+}
