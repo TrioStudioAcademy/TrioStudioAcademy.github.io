@@ -18,12 +18,14 @@
     const preview = make('div', 'pimg');
     const coverUrl = assetUrl(project.coverUrl);
     const gallery = Array.isArray(project.gallery) ? project.gallery : [];
-    const galleryValue = gallery.map((slot) => {
-      const previewUrl = assetUrl(slot.previewUrl);
-      const downloads = (slot.downloads || []).map((item) => assetUrl(item.url));
-      return [previewUrl, ...downloads].join('::');
-    }).join('|');
-    if (gallery.length > 1) preview.dataset.scrub = gallery.map((slot) => assetUrl(slot.previewUrl)).join('|');
+    if (gallery.length > 1) {
+      // Only image previews can be scrub frames; video URLs must not become broken <img> layers.
+      const scrubFrames = gallery.filter((slot) =>
+        /^(jpe?g|png|webp|gif)$/i.test(String(slot.previewExtension || '')) ||
+        (!/\.(mp4|webm|mov)(?:$|\?)/i.test(slot.previewUrl || '') && /\.(jpe?g|png|webp|gif)(?:$|\?)/i.test(slot.previewUrl || ''))
+      );
+      if (scrubFrames.length > 1) preview.dataset.scrub = scrubFrames.map((slot) => assetUrl(slot.previewUrl)).join('|');
+    }
     const image = make('img');
     image.src = coverUrl;
     image.alt = project.titleFa || 'نمونه‌کار';
@@ -61,14 +63,12 @@
     body.append(badges);
     const actions = make('div', 'pactions');
     const anchor = make('a');
-    anchor.href = '#';
+    anchor.href = 'project.html#p=' + encodeURIComponent(project.slug || project.id || '');
     const icon = make('i', 'fa-solid fa-arrow-up-right-from-square');
     anchor.append(icon);
     const faLabel = make('span', '', 'مشاهده'); faLabel.dataset.fa = '';
     const enLabel = make('span', '', 'View'); enLabel.dataset.en = '';
     anchor.append(faLabel, enLabel);
-    if (project.actionMode === 'contact' || !galleryValue) anchor.href = '#contact';
-    else anchor.dataset.gallery = galleryValue;
     actions.append(anchor);
     body.append(actions);
     card.append(body);

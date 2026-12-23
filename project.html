@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#081f14">
+  <title>جزئیات پروژه | Trio Studio</title>
+  <link rel="icon" type="image/png" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/app-config.js" defer></script>
+  <script src="assets/project-detail.js" defer></script>
+  <style>
+    .pd-shell{width:min(1080px,calc(100% - 32px));margin:30px auto 70px}
+    .pd-topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);background:rgba(5,16,11,.8);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+    .pd-back{color:var(--muted);text-decoration:none;font-size:13px}
+    .pd-back:hover{color:var(--text)}
+    .pd-title{font-size:clamp(28px,5vw,46px);margin:6px 0;color:#fff}
+    .pd-category{color:var(--gold);font:600 11px/1.6 system-ui;letter-spacing:.18em}
+    .pd-desc{color:var(--muted);line-height:2.1;max-width:760px}
+    .pd-cover{width:100%;max-height:60vh;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);margin:18px 0}
+    .pd-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    .pd-gallery{display:grid;gap:26px;margin-top:34px}
+    .pd-fig{margin:0}
+    .pd-fig img{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block;cursor:zoom-in}
+    .pd-fig video{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block;background:#000}
+    .pd-fig figcaption{color:var(--muted);font-size:13px;line-height:1.9;margin-top:8px}
+    .pd-notfound{min-height:60vh;display:grid;place-items:center;text-align:center;gap:18px}
+    .pd-notfound h1{font-size:clamp(24px,4vw,38px);color:#fff;margin:0}
+    .pd-lang-en{color:var(--muted);font-size:14px;line-height:1.9;margin-top:6px;direction:ltr;text-align:left}
+    @media(prefers-reduced-motion:reduce){.pd-fig img,.pd-cover{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="pd-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="apple-touch-icon.png" alt="Trio Studio" width="180" height="180"></span><span>TRIO <b>STUDIO</b></span></a>
+    <a class="pd-back" href="index.html#projects">بازگشت به نمونه‌کارها</a>
+  </header>
+
+  <main class="pd-shell">
+    <div class="pd-notfound" id="pd-notfound" hidden>
+      <h1>پروژه پیدا نشد</h1>
+      <p class="pd-desc">این پروژه در دسترس نیست یا حذف شده است.</p>
+      <a class="btn primary" href="index.html#projects">بازگشت به نمونه‌کارها</a>
+    </div>
+
+    <article id="pd-content" hidden>
+      <p class="pd-category" id="pd-category"></p>
+      <h1 class="pd-title" id="pd-title-fa"></h1>
+      <p class="pd-lang-en" id="pd-title-en"></p>
+      <p class="pd-desc" id="pd-desc-fa"></p>
+      <p class="pd-lang-en" id="pd-desc-en"></p>
+      <div class="pd-actions" id="pd-actions"></div>
+      <img class="pd-cover" id="pd-cover" alt="">
+      <div class="pd-gallery" id="pd-gallery"></div>
+    </article>
+  </main>
+
+  <div id="lightbox" aria-hidden="true">
+    <div class="lb-inner">
+      <button class="lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="lb-stage" id="lbStage"></div>
+      <div class="lb-nav">
+        <button class="lb-arrow" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-right"></i></button>
+        <span class="lb-counter" id="lbCounter">1 / 1</span>
+        <button class="lb-arrow" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-left"></i></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

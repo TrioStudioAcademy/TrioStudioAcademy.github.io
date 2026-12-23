@@ -2544,7 +2544,7 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
       return [];
     }
   }
-  function addGalleryUploadRow() {
+  function addGalleryUploadRow(initialTarget, initialCaption) {
     const container = $("#galleryUploadRows");
     const row = document.createElement("div");
     row.className = "gallery-upload-row";
@@ -2561,6 +2561,7 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
     addOption("__new__", "\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F (\u0627\u0632 \u0641\u0627\u06CC\u0644 \u0632\u06CC\u0631)");
     addOption("__cover__", "\u062A\u0635\u0648\u06CC\u0631 \u06A9\u0627\u0648\u0631 \u0641\u0639\u0644\u06CC \u067E\u0631\u0648\u0698\u0647");
     for (const item of existingGallerySnapshot()) addOption(item.previewAssetId, `\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0645\u0648\u062C\u0648\u062F: ${item.previewName || item.previewAssetId}`);
+    if (initialTarget && Array.from(target.options).some((o) => o.value === initialTarget)) target.value = initialTarget;
     targetLabel.append(target);
     const previewLabel = document.createElement("label");
     previewLabel.textContent = "\u0641\u0627\u06CC\u0644 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F (\u0627\u062E\u062A\u06CC\u0627\u0631\u06CC \u0628\u0631\u0627\u06CC \u0647\u062F\u0641\u200C\u0647\u0627\u06CC \u0645\u0648\u062C\u0648\u062F)";
@@ -2576,12 +2577,21 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
     downloads.className = "gallery-download-files";
     downloads.multiple = true;
     downloadsLabel.append(downloads);
+    const captionLabel = document.createElement("label");
+    captionLabel.textContent = "\u062A\u0648\u0636\u06CC\u062D \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 (\u0627\u062E\u062A\u06CC\u0627\u0631\u06CC)";
+    const caption = document.createElement("input");
+    caption.type = "text";
+    caption.className = "gallery-caption";
+    caption.maxLength = 300;
+    caption.value = initialCaption || "";
+    if (initialCaption) row.dataset.captionPrefilled = "1";
+    captionLabel.append(caption);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "btn danger";
     remove.textContent = "\u062D\u0630\u0641 \u0631\u062F\u06CC\u0641";
     remove.addEventListener("click", () => row.remove());
-    row.append(targetLabel, previewLabel, downloadsLabel, remove);
+    row.append(targetLabel, previewLabel, downloadsLabel, captionLabel, remove);
     container.append(row);
   }
   function resetProjectForm() {
@@ -2603,6 +2613,9 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
     form.elements.namedItem("existingGalleryJson").value = JSON.stringify(project.gallery || []);
     form.elements.namedItem("sortOrder").value = String(project.sort_order);
     form.elements.namedItem("actionMode").value = project.action_mode === "gallery" ? "gallery" : "contact";
+    form.elements.namedItem("siteUrl").value = project.site_url || "";
+    $("#galleryUploadRows").replaceChildren();
+    for (const item of project.gallery || []) addGalleryUploadRow(item.previewAssetId, item.caption);
     form.elements.namedItem("titleFa").value = project.title_fa;
     form.elements.namedItem("titleEn").value = project.title_en;
     form.elements.namedItem("categoryFa").value = project.category_fa;
@@ -2645,14 +2658,17 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
       const target = row.querySelector(".gallery-target")?.value || "__new__";
       const previewFile = row.querySelector(".gallery-preview-file")?.files?.[0];
       const downloads = Array.from(row.querySelector(".gallery-download-files")?.files || []);
-      if (!previewFile && !downloads.length) continue;
+      const caption = row.querySelector(".gallery-caption")?.value.trim() || null;
+      // A row without files only matters when it edits the caption of an existing preview.
+      if (!previewFile && !downloads.length && target === "__new__") continue;
+      if (!previewFile && !downloads.length && target === "__cover__" && !caption) continue;
       let targetId = target;
       if (target === "__new__") {
-        if (!previewFile) throw new Error("\u0628\u0631\u0627\u06CC \u0631\u062F\u06CC\u0641 \xAB\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F\xBB\u060C \u0627\u0628\u062A\u062F\u0627 \u0641\u0627\u06CC\u0644 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.");
+        if (!previewFile) throw new Error("\u0628\u0631\u0627\u06CC \u0631\u062F\u06CC\u0641 \u00AB\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F\u00BB\u060C \u0627\u0628\u062A\u062F\u0627 \u0641\u0627\u06CC\u0644 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0631\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u06A9\u0646\u06CC\u062F.");
         targetId = await uploadFile(previewFile);
-        gallery.push({ previewAssetId: targetId, downloadAssetIds: [] });
+        gallery.push({ previewAssetId: targetId, downloadAssetIds: [], caption });
       } else {
-        if (previewFile) throw new Error("\u0628\u0631\u0627\u06CC \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0645\u0648\u062C\u0648\u062F \u06CC\u0627 \u06A9\u0627\u0648\u0631\u060C \u0641\u0627\u06CC\u0644 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062A\u0627\u0632\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u0646\u06A9\u0646\u06CC\u062F\u061B \u0647\u062F\u0641 \u0631\u0627 \u0631\u0648\u06CC \xAB\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F\xBB \u0642\u0631\u0627\u0631 \u062F\u0647\u06CC\u062F.");
+        if (previewFile) throw new Error("\u0628\u0631\u0627\u06CC \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0645\u0648\u062C\u0648\u062F \u06CC\u0627 \u06A9\u0627\u0648\u0631\u060C \u0641\u0627\u06CC\u0644 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062A\u0627\u0632\u0647 \u0627\u0646\u062A\u062E\u0627\u0628 \u0646\u06A9\u0646\u06CC\u062F\u061B \u0647\u062F\u0641 \u0631\u0627 \u0631\u0648\u06CC \u00AB\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062C\u062F\u06CC\u062F\u00BB \u0642\u0631\u0627\u0631 \u062F\u0647\u06CC\u062F.");
         if (target === "__cover__") {
           targetId = coverAssetId;
           if (!gallery.some((item) => item.previewAssetId === targetId)) gallery.push({ previewAssetId: targetId, downloadAssetIds: [] });
@@ -2662,12 +2678,16 @@ ${enrollment.enrollmentToken ? `Enrollment token: ${enrollment.enrollmentToken}
       const uploaded = [];
       for (const file of downloads) uploaded.push(await uploadFile(file));
       const existing = gallery.find((item) => item.previewAssetId === targetId);
-      if (existing) existing.downloadAssetIds = [...existing.downloadAssetIds || [], ...uploaded];
+      if (existing) {
+        existing.downloadAssetIds = [...existing.downloadAssetIds || [], ...uploaded];
+        // Only a row that was prefilled with this item's caption may change or clear it.
+        if (caption || row.dataset.captionPrefilled) existing.caption = caption;
+      }
     }
     const sortOrderField = form.elements.namedItem("sortOrder");
     const parsedOrder = Number(sortOrderField?.value || 1e3);
     if (!Number.isSafeInteger(parsedOrder) || Math.abs(parsedOrder) > 1e6) throw new Error("\u062A\u0631\u062A\u06CC\u0628 \u0646\u0645\u0627\u06CC\u0634 \u0628\u0627\u06CC\u062F \u0639\u062F\u062F \u0635\u062D\u06CC\u062D \u0628\u06CC\u0646 \u0645\u0646\u0641\u06CC \u06CC\u06A9 \u0645\u06CC\u0644\u06CC\u0648\u0646 \u062A\u0627 \u0645\u062B\u0628\u062A \u06CC\u06A9 \u0645\u06CC\u0644\u06CC\u0648\u0646 \u0628\u0627\u0634\u062F.");
-    const payload = { titleFa: val("titleFa"), titleEn: val("titleEn"), descriptionFa: val("descriptionFa"), descriptionEn: val("descriptionEn"), categoryFa: val("categoryFa"), categoryEn: val("categoryEn"), tags: val("tags").split(",").map((x) => x.trim()).filter(Boolean), coverAssetId, gallery, sortOrder: parsedOrder, actionMode: val("actionMode") };
+    const payload = { titleFa: val("titleFa"), titleEn: val("titleEn"), descriptionFa: val("descriptionFa"), descriptionEn: val("descriptionEn"), categoryFa: val("categoryFa"), categoryEn: val("categoryEn"), tags: val("tags").split(",").map((x) => x.trim()).filter(Boolean), coverAssetId, gallery, sortOrder: parsedOrder, actionMode: val("actionMode"), siteUrl: val("siteUrl").trim() || null };
     let id = projectId;
     if (projectId) await api(`/api/admin/projects/${encodeURIComponent(projectId)}`, { method: "PATCH", body: JSON.stringify(payload) });
     else {

@@ -386,11 +386,25 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
         }
       }
     }
-    if(!reduceMotion) requestAnimationFrame(draw);
+    if(rafPending) rafId = requestAnimationFrame(draw);
   }
-  window.addEventListener('resize', init,{passive:true});
+  /* Pause the loop while the tab is hidden; resume exactly one loop on return. */
+  let rafId = 0, rafPending = false;
+  function startLoop(){
+    if(rafPending || reduceMotion || document.hidden) return;
+    rafPending = true;
+    rafId = requestAnimationFrame(draw);
+  }
+  function stopLoop(){
+    rafPending = false;
+    cancelAnimationFrame(rafId);
+  }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden) stopLoop(); else startLoop();
+  });
+  window.addEventListener('resize', ()=>{ init(); if(!rafPending) startLoop(); },{passive:true});
   init();
-  draw();
+  startLoop();
 })();
 
 /* ---------- portfolio hover-scrub preview ---------- */
@@ -428,7 +442,9 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
       const container = entry.target;
       const firstImage = container.querySelector('img.scrub-layer[data-src]');
       const firstVideo = container.querySelector('video[data-src]');
-      if(firstImage) activateImage(firstImage);
+      // Touch devices never get scrub layers built; keep this guard so a scroll
+      // can only activate the poster video there, never a full-size image.
+      if(firstImage && canHover) activateImage(firstImage);
       if(firstVideo) activateVideo(firstVideo);
 
       cardObserver.unobserve(container);
