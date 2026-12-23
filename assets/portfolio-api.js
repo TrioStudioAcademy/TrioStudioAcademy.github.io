@@ -18,14 +18,7 @@
     const preview = make('div', 'pimg');
     const coverUrl = assetUrl(project.coverUrl);
     const gallery = Array.isArray(project.gallery) ? project.gallery : [];
-    if (gallery.length > 1) {
-      // Only image previews can be scrub frames; video URLs must not become broken <img> layers.
-      const scrubFrames = gallery.filter((slot) =>
-        /^(jpe?g|png|webp|gif)$/i.test(String(slot.previewExtension || '')) ||
-        (!/\.(mp4|webm|mov)(?:$|\?)/i.test(slot.previewUrl || '') && /\.(jpe?g|png|webp|gif)(?:$|\?)/i.test(slot.previewUrl || ''))
-      );
-      if (scrubFrames.length > 1) preview.dataset.scrub = scrubFrames.map((slot) => assetUrl(slot.previewUrl)).join('|');
-    }
+    if (gallery.length > 1) preview.dataset.scrub = gallery.map((slot) => assetUrl(slot.previewUrl)).join('|');
     const image = make('img');
     image.src = coverUrl;
     image.alt = project.titleFa || 'نمونه‌کار';
