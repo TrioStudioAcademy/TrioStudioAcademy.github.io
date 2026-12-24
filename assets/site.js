@@ -418,6 +418,7 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
 
     video.dataset.srcLoaded = '1';
     video.preload = 'metadata';
+    video.loop = true;
 
     video.addEventListener('loadeddata', ()=>{
       try{ video.currentTime = 0.1; }catch(e){}
@@ -480,6 +481,7 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
     });
 
     let activeIndex = 0;
+    let activeVideo = null;
 
     function setActive(idx){
       if(idx === activeIndex) return;
@@ -489,8 +491,13 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
       activeIndex = idx;
 
       if(layers[idx].tagName === 'VIDEO'){
+        if(activeVideo && activeVideo !== layers[idx]){ try{ activeVideo.pause(); }catch(e){} }
         activateVideo(layers[idx]);
+        // Play only from a pointer-gesture path; promise guards autoplay-policy rejections.
+        layers[idx].play().catch(()=>{});
+        activeVideo = layers[idx];
       } else if(layers[idx].tagName === 'IMG'){
+        if(activeVideo){ try{ activeVideo.pause(); }catch(e){} activeVideo = null; }
         activateImage(layers[idx]);
       }
     }
@@ -504,7 +511,13 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
       setActive(idx);
     });
 
-    container.addEventListener('mouseleave', ()=> setActive(0));
+    container.addEventListener('mouseleave', ()=>{
+      if(activeVideo){ try{ activeVideo.pause(); }catch(e){} activeVideo = null; }
+      if(activeIndex === 0) return;
+      layers[activeIndex].classList.remove('active');
+      layers[0].classList.add('active');
+      activeIndex = 0;
+    });
   }
 
   function initScrubbers(){
