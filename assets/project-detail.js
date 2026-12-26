@@ -33,6 +33,16 @@
     if (/\.(jpe?g|png|webp|gif)(?:$|\?)/i.test(url)) return 'image';
     return 'unsupported';
   }
+  /** Cover is also media-typed: a video cover must never be fed to the fixed <img id="pd-cover">. */
+  function coverKind(project){
+    const ext = String(project.coverExtension || '').trim().toLowerCase();
+    if (IMAGE_EXT.test(ext)) return 'image';
+    if (VIDEO_EXT.test(ext)) return 'video';
+    const url = project.coverUrl || '';
+    if (/\.(mp4|webm|mov)(?:$|\?)/i.test(url)) return 'video';
+    if (/\.(jpe?g|png|webp|gif)(?:$|\?)/i.test(url)) return 'image';
+    return 'unknown';
+  }
   function showNotFound(){
     notFound.hidden = false;
     content.hidden = true;
@@ -67,11 +77,13 @@
     document.getElementById('pd-desc-en').textContent = project.descriptionEn || '';
 
     const cover = document.getElementById('pd-cover');
-    if (project.coverUrl) {
+    if (project.coverUrl && coverKind(project) === 'image') {
       cover.src = assetUrl(project.coverUrl);
       cover.alt = project.titleFa || 'تصویر پروژه';
       cover.hidden = false;
     } else {
+      // Video/unknown/missing cover: the media is shown in the gallery (never duplicate it),
+      // and pointing the fixed <img> at an MP4/WebM URL would render a broken image.
       cover.hidden = true;
     }
 
