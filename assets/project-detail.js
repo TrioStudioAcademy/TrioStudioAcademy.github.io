@@ -4,6 +4,8 @@
   const apiBase = String(config.apiBase || '').replace(/\/$/, '');
   const notFound = document.getElementById('pd-notfound');
   const content = document.getElementById('pd-content');
+  const errorBox = document.getElementById('pd-error');
+  const loadingBox = document.getElementById('pd-loading');
 
   function slugFromHash(){
     const m = (location.hash || '').match(/^#p=([^&]+)/);
@@ -43,26 +45,158 @@
     if (/\.(jpe?g|png|webp|gif)(?:$|\?)/i.test(url)) return 'image';
     return 'unknown';
   }
+  /* ---------- downloads: only explicit gallery[].downloads[] entries, never gallery previews ---------- */
+  // Relative asset path: /assets/<asset id>/<encoded file name> (ids are 32-hex, or "asset_<hex>" for uploads).
+  const DOWNLOAD_ASSET_PATH = /^\/assets\/[A-Za-z0-9_-]{8,128}\/[^\s\\?#]+$/;
+  let apiHost = null;
+  try { apiHost = new URL(apiBase).host; } catch { /* no API base: absolute download URLs are rejected below */ }
+
+  function isSafeDownloadUrl(url){
+    if (typeof url !== 'string' || !url) return false;
+    let path = url;
+    if (/^https:\/\//i.test(url)) {
+      let parsed;
+      try { parsed = new URL(url); } catch { return false; }
+      if (!apiHost || parsed.host !== apiHost || parsed.username || parsed.password || parsed.search || parsed.hash) return false;
+      path = parsed.pathname;
+    } else if (url.startsWith('//')) {
+      return false; // protocol-relative
+    }
+    if (/%2e/i.test(path) || /\/\.\.(?:\/|$)/.test(path)) return false; // traversal
+    return DOWNLOAD_ASSET_PATH.test(path);
+  }
+  function collectDownloads(project){
+    const out = [];
+    const seen = new Set();
+    if (!project || !Array.isArray(project.gallery)) return out;
+    for (const item of project.gallery) {
+      if (!item || !Array.isArray(item.downloads)) continue;
+      for (const entry of item.downloads) {
+        if (!entry || typeof entry !== 'object') continue;
+        if (typeof entry.name !== 'string' || !entry.name.trim()) continue;
+        if (!isSafeDownloadUrl(entry.url)) continue;
+        if (seen.has(entry.url)) continue; // a file attached to several items is listed once
+        seen.add(entry.url);
+        out.push({ url: entry.url, name: entry.name.trim(), extension: typeof entry.extension === 'string' ? entry.extension.trim() : '' });
+      }
+    }
+    return out;
+  }
+  function downloadDisplayName(entry){
+    const base = entry.name.replace(/\.[A-Za-z0-9]{1,10}$/, '').replace(/[_\-\s]+/g, ' ').trim();
+    return base || entry.name;
+  }
+  function downloadTypeLabel(entry){
+    let ext = entry.extension;
+    if (!/^[A-Za-z0-9]{1,10}$/.test(ext)) {
+      const match = /\.([A-Za-z0-9]{1,10})$/.exec(entry.name);
+      ext = match ? match[1] : '';
+    }
+    return ext ? ext.toUpperCase() : 'FILE';
+  }
+  function clearDownloads(){
+    const section = document.getElementById('pd-downloads');
+    const list = document.getElementById('pd-downloads-list');
+    if (list) list.replaceChildren();
+    if (section) section.hidden = true;
+  }
+  function renderDownloads(project){
+    const section = document.getElementById('pd-downloads');
+    const list = document.getElementById('pd-downloads-list');
+    if (!section || !list) return; // older template without the section: never break the rest of the page
+    list.replaceChildren();
+    const entries = collectDownloads(project);
+    for (const entry of entries) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'pd-download';
+      link.href = assetUrl(entry.url);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = entry.name;
+      const name = document.createElement('span');
+      name.className = 'pd-download-name';
+      name.textContent = downloadDisplayName(entry);
+      const type = document.createElement('span');
+      type.className = 'pd-download-type';
+      type.textContent = downloadTypeLabel(entry);
+      link.append(name, type);
+      item.append(link);
+      list.append(item);
+    }
+    section.hidden = entries.length === 0;
+  }
+
+  function hideStatusBoxes(){
+    if (loadingBox) loadingBox.hidden = true;
+    if (errorBox) errorBox.hidden = true;
+  }
   function showNotFound(){
+    hideStatusBoxes();
+    clearDownloads();
     notFound.hidden = false;
     content.hidden = true;
     document.title = 'پروژه پیدا نشد | Trio Studio';
   }
+  /* Network/server failures are not "project missing": show a loading state, a bounded timeout,
+     exactly one retry, and then an explicit error state with a manual retry button. */
+  function showLoading(){
+    hideStatusBoxes();
+    notFound.hidden = true;
+    content.hidden = true;
+    if (loadingBox) loadingBox.hidden = false;
+    document.title = 'در حال بارگذاری | Trio Studio';
+  }
+  function showLoadError(){
+    hideStatusBoxes();
+    clearDownloads();
+    notFound.hidden = true;
+    content.hidden = true;
+    if (errorBox) errorBox.hidden = false;
+    document.title = 'ارتباط برقرار نشد | Trio Studio';
+  }
+
+  const API_TIMEOUT_MS = 12000;
+  const RETRY_DELAY_MS = 1200;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  let loadSeq = 0; // only the newest navigation may update the page
+
+  async function requestProjects(){
+    if (!apiBase || apiBase.includes('REPLACE-WITH-WORKER')) throw new Error('api unavailable');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+    try {
+      const response = await fetch(apiBase + '/api/public/projects', { method:'GET', headers:{ Accept:'application/json' }, credentials:'omit', signal: controller.signal });
+      if (!response.ok) throw new Error('api ' + response.status);
+      const payload = await response.json();
+      if (!Array.isArray(payload.projects)) throw new Error('bad payload');
+      return payload;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   async function load(){
+    const seq = ++loadSeq;
     const slug = slugFromHash();
     if (!slug) return showNotFound();
+    showLoading();
     let payload = null;
     try {
-      if (!apiBase || apiBase.includes('REPLACE-WITH-WORKER')) throw new Error('api unavailable');
-      const response = await fetch(apiBase + '/api/public/projects', { method:'GET', headers:{ Accept:'application/json' }, credentials:'omit' });
-      if (!response.ok) throw new Error('api ' + response.status);
-      payload = await response.json();
-      if (!Array.isArray(payload.projects)) throw new Error('bad payload');
+      try {
+        payload = await requestProjects();
+      } catch (firstError) {
+        if (seq !== loadSeq) return;
+        await wait(RETRY_DELAY_MS); // one retry covers a transient network/API failure; no loop
+        if (seq !== loadSeq) return;
+        payload = await requestProjects();
+      }
     } catch (error) {
+      if (seq !== loadSeq) return;
       console.error('Project detail load failed:', error);
-      return showNotFound();
+      return showLoadError();
     }
+    if (seq !== loadSeq) return; // a newer hashchange superseded this response
     const project = payload.projects.find((p) => p.slug === slug || p.id === slug);
     if (!project) return showNotFound();
     render(project);
@@ -87,7 +221,7 @@
       cover.hidden = true;
     }
 
-    /* actions: optional online-site link only (ZIP handled separately later) */
+    /* actions: optional online-site link only (downloadable files are rendered separately below) */
     const actions = document.getElementById('pd-actions');
     actions.replaceChildren();
     if (isSafeSiteUrl(project.siteUrl)) {
@@ -141,6 +275,9 @@
       if (!galleryHost.children.length) galleryHost.hidden = true;
     }
 
+    renderDownloads(project);
+
+    hideStatusBoxes();
     notFound.hidden = true;
     content.hidden = false;
     initLightbox(imageItems);
@@ -195,6 +332,25 @@
     else if (e.key === 'ArrowRight') lbStep(-1);
     else if (e.key === 'ArrowLeft') lbStep(1);
   });
+
+  /* Manual retry after the automatic attempt is exhausted (user-initiated, never a loop). */
+  const retryButton = document.getElementById('pd-retry');
+  if (retryButton) retryButton.addEventListener('click', () => load());
+
+  /* Image load resilience: a failed image request gets exactly one delayed retry, then is left alone.
+     The retry uses a distinct URL (?r=1): re-assigning an identical src to a failed image is answered
+     from the document's memory cache in Chromium and never reaches the network. */
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.retried === '1') return;
+    const src = img.getAttribute('src');
+    if (!src) return;
+    let resolved;
+    try { resolved = new URL(src, location.href); } catch { return; }
+    if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
+    img.dataset.retried = '1';
+    setTimeout(() => { img.src = src + (src.includes('?') ? '&' : '?') + 'r=1'; }, 1500);
+  }, true);
 
   function initLightbox(items){
     lbItems = items;

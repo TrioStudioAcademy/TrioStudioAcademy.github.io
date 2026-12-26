@@ -536,6 +536,24 @@ window.addEventListener('load', ()=> SmoothScroll.refresh());
   initScrubbers();
 })();
 
+/* ---------- image load resilience ---------- */
+// A failed image request (transient network/API hiccup) gets exactly one delayed retry, then is left alone.
+// The retry uses a distinct URL (?r=1): re-assigning an identical src to a failed image is answered
+// from the document's memory cache in Chromium and never reaches the network.
+(function(){
+  document.addEventListener('error', (e)=>{
+    const img = e.target;
+    if(!img || img.tagName !== 'IMG' || img.dataset.retried === '1') return;
+    const src = img.getAttribute('src');
+    if(!src) return;
+    let resolved;
+    try{ resolved = new URL(src, location.href); }catch{ return; }
+    if(resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
+    img.dataset.retried = '1';
+    setTimeout(()=>{ img.src = src + (src.includes('?') ? '&' : '?') + 'r=1'; }, 1500);
+  }, true);
+})();
+
 /* ---------- portfolio lightbox gallery ---------- */
 (function(){
   const modal = document.getElementById('lightbox');
