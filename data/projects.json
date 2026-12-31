@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T00:00:00.000Z",
+  "sourceRef": {
+    "apiResponseSha256": "73a9b5948fda0f84837c1cbc87d8008656f88d04cf2304409c67f0059f5f26c6",
+    "manifestAssetCount": 50
+  },
+  "projects": [
+    {
+      "id": "legacy-project-01",
+      "slug": "web-design-01",
+      "titleFa": "پروژه ۱",
+      "titleEn": "Project 01",
+      "descriptionFa": "طراحی و پیاده‌سازی یک وب‌سایت واکنش‌گرا و سریع برای برند مشتری؛ از رابط کاربری تا کدنویسی بک‌اند، با تمرکز بر تجربه‌ای روان روی موبایل و دسکتاپ.",
+      "descriptionEn": "End-to-end design and development of a fast, responsive website for the client's brand — from UI to backend, focused on a smooth experience across mobile and desktop.",
+      "categoryFa": "طراحی وب",
+      "categoryEn": "Web Design",
+      "tags": [],
+      "sortOrder": 1,
+      "coverUrl": "Profs/PJ1.png",
+      "coverExtension": "png",
+      "gallery": [],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-02",
+      "slug": "branding-02",
+      "titleFa": "پروژه ۲",
+      "titleEn": "Project 02",
+      "descriptionFa": "طراحی هویت بصری کامل شامل لوگو، پالت رنگی و راهنمای برند، برای معرفی یکپارچه و حرفه‌ای کسب‌وکار مشتری در تمام پلتفرم‌ها.",
+      "descriptionEn": "A complete visual identity package — logo, color palette and brand guideline — giving the client a consistent, professional presence across every platform.",
+      "categoryFa": "برندینگ",
+      "categoryEn": "Branding",
+      "tags": [],
+      "sortOrder": 2,
+      "coverUrl": "Logos/L1.jpg",
+      "coverExtension": "jpg",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Logos/L1.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-03",
+      "slug": "ai-video-03",
+      "titleFa": "پروژه ۳",
+      "titleEn": "Project 03",
+      "descriptionFa": "تولید تیزر تبلیغاتی با کمک ابزارهای هوش مصنوعی؛ از ایده‌پردازی و فیلم‌نامه تا تدوین نهایی، برای معرفی جذاب محصول مشتری در شبکه‌های اجتماعی.",
+      "descriptionEn": "An AI-assisted promotional teaser — from concept and script to final edit — created to showcase the client's product engagingly across social media.",
+      "categoryFa": "ویدیوی هوش مصنوعی",
+      "categoryEn": "AI Video",
+      "tags": [],
+      "sortOrder": 3,
+      "coverUrl": "Videos/AH0.mp4",
+      "coverExtension": "mp4",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Videos/AH0.mp4",
+          "previewExtension": "mp4",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 2,
+          "previewUrl": "Videos/AH1.mp4",
+          "previewExtension": "mp4",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 3,
+          "previewUrl": "Videos/AH2.mp4",
+          "previewExtension": "mp4",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 4,
+          "previewUrl": "Videos/AH3.mp4",
+          "previewExtension": "mp4",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-04",
+      "slug": "nfc-card-04",
+      "titleFa": "پروژه ۴",
+      "titleEn": "Project 04",
+      "descriptionFa": "ساخت و برنامه‌نویسی کارت ویزیت هوشمند NFC که با یک لمس، اطلاعات تماس و پروفایل آنلاین مشتری را مستقیم روی گوشی طرف مقابل باز می‌کند.",
+      "descriptionEn": "Design and programming of a smart NFC business card that shares the client's contact info and online profile instantly with a single tap.",
+      "categoryFa": "کارت هوشمند NFC",
+      "categoryEn": "Smart NFC Card",
+      "tags": [],
+      "sortOrder": 4,
+      "coverUrl": "Cards/VC.jpg",
+      "coverExtension": "jpg",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Cards/VC.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 2,
+          "previewUrl": "Cards/VC1.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 3,
+          "previewUrl": "Cards/VCS.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 4,
+          "previewUrl": "Cards/VCS1.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-05",
+      "slug": "certificate-design-05",
+      "titleFa": "پروژه ۵",
+      "titleEn": "Project 05",
+      "descriptionFa": "طراحی اختصاصی سرتیفیکیت سازمانی برای دوره‌ها و رویدادهای مشتری، با ظاهری رسمی و آماده چاپ در ابعاد استاندارد.",
+      "descriptionEn": "Custom-designed organizational certificates for the client's courses and events — a formal, print-ready layout in standard sizes.",
+      "categoryFa": "طراحی سرتیفیکیت",
+      "categoryEn": "Certificate Design",
+      "tags": [],
+      "sortOrder": 5,
+      "coverUrl": "Certificate/CS1.png",
+      "coverExtension": "png",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Certificate/CS1.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": [
+            {
+              "url": "Certificate/CS1.pdf",
+              "name": "CS1.pdf",
+              "extension": "pdf"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "previewUrl": "Certificate/CS2.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": [
+            {
+              "url": "Certificate/CS2.pdf",
+              "name": "CS2.pdf",
+              "extension": "pdf"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "previewUrl": "Certificate/CS3.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": [
+            {
+              "url": "Certificate/CS3.pdf",
+              "name": "CS3.pdf",
+              "extension": "pdf"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "previewUrl": "Certificate/CS4.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 5,
+          "previewUrl": "Certificate/CS5.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-06",
+      "slug": "ad-covers-06",
+      "titleFa": "پروژه ۶",
+      "titleEn": "Project 06",
+      "descriptionFa": "طراحی کاورهای تبلیغاتی برای پست‌ها و کمپین‌های مشتری در شبکه‌های اجتماعی، با تمرکز بر جلب توجه سریع مخاطب.",
+      "descriptionEn": "Eye-catching promotional cover designs created for the client's social media posts and campaigns, built to grab attention at a glance.",
+      "categoryFa": "کاور تبلیغاتی",
+      "categoryEn": "Ad Covers",
+      "tags": [],
+      "sortOrder": 6,
+      "coverUrl": "Covers/LC.png",
+      "coverExtension": "png",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Covers/LC.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 2,
+          "previewUrl": "Covers/LC1.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 3,
+          "previewUrl": "Covers/LC2.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 4,
+          "previewUrl": "Covers/LC3.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 5,
+          "previewUrl": "Covers/LC4.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 6,
+          "previewUrl": "Covers/LC5.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 7,
+          "previewUrl": "Covers/LC6.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 8,
+          "previewUrl": "Covers/LC7.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 9,
+          "previewUrl": "Covers/LC8.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 10,
+          "previewUrl": "Covers/LC9.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-07",
+      "slug": "graphic-design-07",
+      "titleFa": "پروژه ۷",
+      "titleEn": "Project 07",
+      "descriptionFa": "گزیده ای از طرح های گرافیکی؛ ترکیبی از رنگ ، تایپوگرافی و ترکیب بندی بصری که برای استفاده ی روزمره بهینه شده اند. مناسب برای استفاده در پروفایل شبکه های اجتماعی و بک گراند صفحه چت و والپیپر موبایل ، هر کدام با دقت برای نمایشی شفاف و حرفه ای در ابعاد مختلف طراحی شده اند.",
+      "descriptionEn": "A curated selection of graphic designs — a blend of color, typography and visual composition optimized for everyday use. Suitable for social media profiles, chat backgrounds and mobile wallpapers, each one crafted with care for a clear, professional look across different sizes.",
+      "categoryFa": "طراحی گرافیکی",
+      "categoryEn": "Graphic Design",
+      "tags": [],
+      "sortOrder": 7,
+      "coverUrl": "Graphic%20images/S0.jpg",
+      "coverExtension": "jpg",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "Graphic%20images/S0.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 2,
+          "previewUrl": "Graphic%20images/S1.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 3,
+          "previewUrl": "Graphic%20images/S2.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 4,
+          "previewUrl": "Graphic%20images/S3.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 5,
+          "previewUrl": "Graphic%20images/S4.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 6,
+          "previewUrl": "Graphic%20images/S5.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 7,
+          "previewUrl": "Graphic%20images/S6.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 8,
+          "previewUrl": "Graphic%20images/S7.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 9,
+          "previewUrl": "Graphic%20images/S8.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 10,
+          "previewUrl": "Graphic%20images/S9.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 11,
+          "previewUrl": "Graphic%20images/S10.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 12,
+          "previewUrl": "Graphic%20images/S11.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 13,
+          "previewUrl": "Graphic%20images/S12.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 14,
+          "previewUrl": "Graphic%20images/S13.jpg",
+          "previewExtension": "jpg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 15,
+          "previewUrl": "Graphic%20images/S14.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 16,
+          "previewUrl": "Graphic%20images/S15.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        },
+        {
+          "slot": 17,
+          "previewUrl": "Graphic%20images/S16.jpeg",
+          "previewExtension": "jpeg",
+          "caption": null,
+          "downloads": []
+        }
+      ],
+      "siteUrl": null
+    },
+    {
+      "id": "legacy-project-08",
+      "slug": "icdl-powerpoint-08",
+      "titleFa": "پروژه ۸",
+      "titleEn": "Project 08",
+      "descriptionFa": "نمونه ارائه‌ی پاورپوینت در قالب آموزش ICDL؛ اسلایدهایی منظم با چیدمان تمیز، رنگ‌بندی هماهنگ و محتوای خوانا. هم به‌صورت PDF قابل مشاهده است و هم فایل اصلی PowerPoint برای دانلود در دسترس است.",
+      "descriptionEn": "A sample PowerPoint presentation from our ICDL training — clean slide layouts, a consistent color system and readable content. View it as a PDF or download the original PowerPoint file.",
+      "categoryFa": "پاورپوینت",
+      "categoryEn": "PowerPoint",
+      "tags": [],
+      "sortOrder": 8,
+      "coverUrl": "PowerPoint/isb.png",
+      "coverExtension": "png",
+      "gallery": [
+        {
+          "slot": 1,
+          "previewUrl": "PowerPoint/isb.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": [
+            {
+              "url": "PowerPoint/ideas-scamper-bmc.pdf",
+              "name": "ideas-scamper-bmc.pdf",
+              "extension": "pdf"
+            },
+            {
+              "url": "PowerPoint/ideas-scamper-bmc.pptx",
+              "name": "ideas-scamper-bmc.pptx",
+              "extension": "pptx"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "previewUrl": "PowerPoint/PP.png",
+          "previewExtension": "png",
+          "caption": null,
+          "downloads": [
+            {
+              "url": "PowerPoint/PP.pdf",
+              "name": "PP.pdf",
+              "extension": "pdf"
+            }
+          ]
+        }
+      ],
+      "siteUrl": null
+    }
+  ]
+}

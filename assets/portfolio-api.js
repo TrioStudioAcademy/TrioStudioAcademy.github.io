@@ -1,5 +1,9 @@
 (() => {
   const config = window.TRIO_CONFIG || {};
+  /* Phase 20.20: Static-First public homepage. Keep the 8 static GitHub Pages cards, local media,
+     hover-scrub previews, and data-gallery lightbox in index.html authoritative unless live
+     Cloudflare API hydration is explicitly opted into via TRIO_CONFIG.publicApiHydration. */
+  if (config.publicApiHydration !== true) return;
   const apiBase = String(config.apiBase || '').replace(/\/$/, '');
   const grid = document.querySelector('.projects-grid');
   if (!grid || !apiBase || apiBase.includes('REPLACE-WITH-WORKER')) return;
